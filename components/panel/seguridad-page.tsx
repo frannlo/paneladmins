@@ -1,0 +1,11 @@
+'use client'
+import * as React from 'react'
+import { ShieldCheck, KeyRound } from 'lucide-react'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { DemoNotice } from './club-controls'
+import { Titulo } from './finance-shared'
+import { StepUpModal } from './step-up-modal'
+export function SeguridadPage(){const [open,setOpen]=React.useState(false);return <main className="mx-auto flex max-w-[1600px] flex-col gap-6 px-4 py-7 sm:px-8 lg:px-9"><Titulo eyebrow="Tu cuenta" title="Seguridad" description="Administrá la autenticación de tu cuenta y las verificaciones reforzadas."/><DemoNotice/><div className="grid gap-5 xl:grid-cols-2"><Card className="shadow-none"><CardHeader><div className="flex items-start justify-between gap-3"><div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-primary"><ShieldCheck className="size-5"/></span><div><CardTitle className="text-base">Autenticación de dos factores</CardTitle><CardDescription>MFA con aplicación TOTP.</CardDescription></div></div><Badge variant="secondary">Estado no disponible</Badge></div></CardHeader><CardContent className="flex flex-col gap-5"><Alert><AlertDescription>El estado y la configuración de MFA estarán disponibles cuando se conecte el servicio de autenticación.</AlertDescription></Alert><div><Button disabled>Configurar MFA TOTP</Button></div></CardContent></Card><Card className="h-fit shadow-none"><CardHeader><div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-primary"><KeyRound className="size-5"/></span><div><CardTitle className="text-base">Verificación reforzada</CardTitle><CardDescription>Confirmá tu identidad para operaciones sensibles.</CardDescription></div></div></CardHeader><CardContent><Button variant="outline" onClick={()=>setOpen(true)}>Probar verificación reforzada (Step-up)</Button></CardContent></Card></div><StepUpModal open={open} onOpenChange={setOpen}/></main>}
